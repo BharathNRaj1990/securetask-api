@@ -84,4 +84,38 @@ class AuthController extends Controller
             ],
         ], 200);
     }
+
+    public function me()
+    {
+        return response()->json([
+            'status' => true,
+            'message' => 'User profile fetched successfully',
+            'data' => auth('api')->user()
+        ]);
+    }
+
+    public function logout()
+    {
+        auth('api')->logout();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Successfully logged out'
+        ]);
+    }
+
+    public function refresh()
+    {
+        $token = auth('api')->refresh();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Token refreshed successfully',
+            'data' => [
+                'access_token' => $token,
+                'token_type' => 'bearer',
+                'expires_in' => auth('api')->factory()->getTTL() * 60
+            ]
+        ]);
+    }
 }
